@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 import models
 import database
+import schemas
 from schemas import TransactionCreate
 
 router = APIRouter()
@@ -32,6 +33,24 @@ def create_transaction(transaction: TransactionCreate, db: Session = Depends(get
 def get_transactions(db: Session = Depends(get_db)):
     transactions = db.query(models.Transaction).all()
     return transactions
+
+@router.put("/transactions/{id}")
+def update_transaction(id: int, updated: schemas.TransactionCreate, db: Session = Depends(get_db)):
+    transaction = db.query(models.Transaction).filter(models.Transaction.id == id).first()
+
+    if not transaction:
+        return {"error": "Transaction not found"}
+
+    transaction.amount = updated.amount
+    transaction.type = updated.type
+    transaction.category = updated.category
+    transaction.date = updated.date
+    transaction.description = updated.description
+
+    db.commit()
+    db.refresh(transaction)
+
+    return transaction
 
 @router.delete("/transactions/{id}")
 def delete_transaction(id: int, db: Session = Depends(get_db)):

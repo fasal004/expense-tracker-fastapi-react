@@ -1,73 +1,169 @@
+/* ---------------- ROOT ---------------- */
+:root {
+  --primary: #4f46e5;
+  --secondary: #06b6d4;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+}
+
+/* ---------------- GLOBAL ---------------- */
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f6fa;
   margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: var(--text);
 }
 
 .container {
-  max-width: 800px;
+  max-width: 900px;
   margin: auto;
   padding: 20px;
 }
 
-.card {
-  background: white;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+/* ---------------- NAV ---------------- */
+.nav {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
 }
 
-h1 {
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-btn {
+  position: absolute;
+  right: 0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ---------------- CARD ---------------- */
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+/* ---------------- TOP ACTIONS ---------------- */
+.top-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.top-actions button {
+  flex: 1;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat {
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
   text-align: center;
 }
 
-.dashboard p {
-  margin: 5px 0;
-  font-weight: bold;
+.income {
+  background: linear-gradient(135deg, #16a34a, #4ade80);
 }
 
-form {
-  display: grid;
-  gap: 10px;
+.expense {
+  background: linear-gradient(135deg, #dc2626, #f87171);
 }
 
-input, select {
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+.balance {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
 }
 
+/* ---------------- BUTTON ---------------- */
 button {
   padding: 10px;
+  border-radius: 8px;
   border: none;
-  border-radius: 6px;
-  background-color: #4CAF50;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: white;
   cursor: pointer;
+  transition: 0.2s;
+  font-weight: 500;
 }
 
 button:hover {
-  background-color: #45a049;
+  transform: scale(1.03);
 }
 
-button.delete-btn {
-  margin-left: 10px;
-  background-color: red;
+/* ---------------- FORM ---------------- */
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
 }
 
-button.delete-btn:hover {
-  background-color: darkred;
+/* ---------------- TOGGLE ---------------- */
+.type-toggle {
+  display: flex;
+  gap: 10px;
 }
 
+.type-toggle button {
+  flex: 1;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.type-toggle .active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+/* ---------------- LIST ---------------- */
 ul {
   list-style: none;
   padding: 0;
 }
 
 li {
+  background: #f1f5f9;
+  margin-bottom: 10px;
   padding: 10px;
-  border-bottom: 1px solid #eee;
+  border-radius: 8px;
   display: flex;
   justify-content: space-between;
+}
+
+/* ---------------- DELETE ---------------- */
+.delete-btn {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+}
+
+/* ---------------- ANALYTICS ---------------- */
+.analytics-box {
+  margin-top: 15px;
 }

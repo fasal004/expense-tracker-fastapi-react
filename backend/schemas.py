@@ -7,3 +7,6 @@ class TransactionCreate(BaseModel):
     date: str
     description: str
 
+
+class CategoryCreate(BaseModel):
+    name: str
