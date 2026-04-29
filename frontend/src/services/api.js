@@ -1,4 +1,4 @@
-const BASE_URL = "http://127.0.0.1:8000";
+const BASE_URL = "https://expense-tracker-backend-0x1x.onrender.com";
 
 export const getTransactions = async () => {
   const res = await fetch(`${BASE_URL}/transactions`);
